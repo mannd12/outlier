@@ -1,6 +1,8 @@
 // Offline play. The page is fetched fresh whenever there is a connection. Built files have
 // content-hashed names, so a cached copy of one is always the right one.
 const NAME = 'outlier-v1'
+/** photos and recorded movements. They carry a version in their address, so a saved copy is always right */
+const MEDIA = 'outlier-media'
 const home = () => self.registration.scope
 // hosts often send a Vary header, which would make a saved file miss for no good reason
 const saved = (r) => caches.match(r, { ignoreVary: true })
@@ -65,6 +67,21 @@ self.addEventListener('fetch', (e) => {
       // when the saved page is the one on screen, its files must stay until the next visit
       await keep(copy, (await page) === res)
     }).catch(() => {}))
+    return
+  }
+  if (/\/(moves|faces)\/[^/]+$/.test(new URL(request.url).pathname)) {
+    e.respondWith(saved(request).then(async (hit) => {
+      if (hit) return hit
+      const res = await fetch(request)
+      if (res.ok && res.status === 200) {
+        const copy = res.clone()
+        e.waitUntil(caches.open(MEDIA).then(async (cache) => {
+          await cache.delete(request, { ignoreSearch: true, ignoreVary: true }) // the version before this one
+          await cache.put(request, copy)
+        }).catch(() => {})) // a full disk must not cost anyone the picture
+      }
+      return res
+    }))
     return
   }
   // saved files never wait for the network; keep() refreshes them on each visit
