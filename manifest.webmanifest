@@ -1,7 +1,7 @@
 {
   "name": "Outlier",
   "short_name": "Outlier",
-  "description": "Five real charts a day from sports and gaming. One dot sits far from the pack. Name it.",
+  "description": "Five real charts a day from sports and gaming. One sits above the rest. Can you find the outlier?",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

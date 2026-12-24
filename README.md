@@ -1,6 +1,6 @@
 # Outlier
 
-Five real charts a day from sports and gaming. On each, one dot sits far from the pack. Name it.
+**One sits above the rest. Can you find the outlier?** Five real charts a day from sports and gaming, each with one glowing dot far from the pack. Name it.
 
 **Play: https://mannd12.github.io/outlier/**
 
